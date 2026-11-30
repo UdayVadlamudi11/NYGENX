@@ -7,3 +7,12 @@
 
 .footer-social{display:flex;align-items:center;gap:12px;margin-top:20px}.social-icon{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#1b2246;color:#c6cbe0;border:1px solid #2e3762;transition:.25s ease;text-decoration:none}.social-icon:hover{background:var(--gradient);color:#fff;transform:translateY(-3px);box-shadow:0 8px 20px #315cff40;border-color:transparent}
 #nl-badge-frame,#nl-hud-frame,iframe[title="Powered by Netlify"],iframe[title*="Netlify"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;position:absolute!important;left:-9999px!important}
+.card-badge{display:inline-block;font-size:11px;font-weight:700;color:#2251f5;background:#eef2ff;padding:4px 10px;border-radius:999px;margin-bottom:12px;letter-spacing:.03em}
+.card-spec-list{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:8px;font-size:13.5px;color:var(--muted)}
+.card-spec-list li{display:flex;align-items:flex-start;gap:8px}
+.card-spec-list li::before{content:"•";color:#355bff;font-weight:900}
+.tech-pill-group{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.tech-pill{font-size:11px;font-weight:600;padding:3px 9px;background:#f3f5fc;border:1px solid #e2e6f4;border-radius:6px;color:#3b4566}
+.home-service-card{display:flex;flex-direction:column;justify-content:space-between}
+.home-service-card .card-body{flex-grow:1}
+.badge-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}

@@ -1,2 +1,12 @@
 [build]
   publish = "."
+
+[[redirects]]
+  from = "/erp-solutions.html"
+  to = "/services.html"
+  status = 301
+
+[[redirects]]
+  from = "/hrms-platform.html"
+  to = "/services.html"
+  status = 301
