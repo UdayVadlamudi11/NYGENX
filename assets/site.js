@@ -37,10 +37,14 @@ document.addEventListener('DOMContentLoaded', () => {
         body: JSON.stringify(data)
       });
       const json = await res.json().catch(() => ({}));
-      if (res.ok && (json.success === 'true' || json.success === true || !json.error)) {
+      if (res.ok && (json.success === 'true' || json.success === true)) {
         statusEl.className = 'form-status success';
         statusEl.textContent = 'Thank you! Your message has been sent to info@nygenx.com. Our team will contact you within 24 hours.';
         form.reset();
+        setTimeout(() => {
+          statusEl.className = 'form-status';
+          statusEl.textContent = '';
+        }, 6000);
       } else {
         throw new Error(json.message || 'Submission failed');
       }
