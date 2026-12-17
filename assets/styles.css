@@ -31,6 +31,12 @@
 .form-status{font-size:13.5px;font-weight:600;margin-top:4px;border-radius:10px;display:none}
 .form-status.success{display:block;padding:12px 14px;background:#e6f7f0;color:#12805c;border:1px solid #b5ebd4}
 .form-status.error{display:block;padding:12px 14px;background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
+.address-box{margin-top:26px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;align-items:flex-start;gap:14px;box-shadow:0 8px 24px rgba(25,38,94,0.04)}
+.address-icon{width:38px;height:38px;border-radius:10px;background:#eef2ff;color:#355bff;display:grid;place-items:center;flex-shrink:0}
+.address-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.address-box h4{font-size:14px;margin:0 0 5px;color:var(--ink)}
+.address-box p{font-size:13.5px;line-height:1.55;color:var(--muted);margin:0}
+
 
 
 
