@@ -1740,12 +1740,19 @@ textarea { min-height: 130px; resize: vertical; }
 /* Blogs: Magazine grid with one featured tile */
 .magazine-grid {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 22px;
 }
-.magazine-side {
+.magazine-featured {
+  grid-column: 1 / -1;
   display: grid;
-  gap: 22px;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.magazine-featured .card-cover-graphic {
+  height: 230px;
+  margin-bottom: 0;
 }
 
 /* Privacy & Terms: Side contents list and clean reading column */
@@ -1818,7 +1825,7 @@ textarea { min-height: 130px; resize: vertical; }
 @media (max-width: 960px) {
   .roadmap-track { grid-template-columns: repeat(2, 1fr); }
   .roadmap-track::before { display: none; }
-  .tab-panel.active, .story-card, .magazine-grid, .legal-layout, .value-tiles, .culture-mosaic, .tree-branches { grid-template-columns: 1fr; }
+  .tab-panel.active, .story-card, .magazine-grid, .magazine-featured, .legal-layout, .value-tiles, .culture-mosaic, .tree-branches { grid-template-columns: 1fr; }
   .mosaic-card:nth-child(2), .mosaic-card:nth-child(5) { margin-top: 0; }
   .legal-toc { position: static; }
   .tree-branches { border-top: 0; padding-top: 0; }
