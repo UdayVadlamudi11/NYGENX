@@ -2,9 +2,41 @@
 const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!prefersReducedMotion) {
   document.documentElement.classList.add('js-motion');
+  document.documentElement.classList.add('js-loading');
 }
 
+// Parse CSS time value (e.g. "0.7s" or "700ms") from :root single timing setting
+const parseCssMs = (varName, fallbackMs) => {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+  if (!raw) return fallbackMs;
+  if (raw.endsWith('ms')) return parseFloat(raw) || fallbackMs;
+  if (raw.endsWith('s')) return (parseFloat(raw) * 1000) || fallbackMs;
+  return fallbackMs;
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+  // Page loading screen controller (always hides, skips on reduced motion)
+  const loader = document.querySelector('.page-loader');
+  const finishLoading = () => {
+    document.documentElement.classList.remove('js-loading');
+    if (!loader) return;
+    loader.classList.add('is-hiding');
+    const fadeMs = parseCssMs('--loader-fade', 200);
+    setTimeout(() => {
+      loader.remove();
+    }, fadeMs + 40);
+  };
+
+  if (loader) {
+    if (prefersReducedMotion) {
+      finishLoading();
+    } else {
+      const holdMs = parseCssMs('--loader-duration', 700);
+      setTimeout(finishLoading, holdMs);
+    }
+  } else {
+    document.documentElement.classList.remove('js-loading');
+  }
   // Mobile menu toggle (smooth open/close)
   const toggle = document.querySelector('.mobile-toggle');
   const nav = document.querySelector('.nav');
@@ -44,14 +76,42 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateScrollUI, { passive: true });
   window.addEventListener('resize', updateScrollUI, { passive: true });
 
+  // Our Approach: Vertical timeline scroll fill
+  const timeline = document.querySelector('.v-timeline');
+  const timelineFill = document.querySelector('.v-timeline-fill');
+  if (timeline && timelineFill && !prefersReducedMotion) {
+    const updateTimeline = () => {
+      const rect = timeline.getBoundingClientRect();
+      const viewH = window.innerHeight || 800;
+      const total = rect.height;
+      const progress = total > 0 ? Math.min(1, Math.max(0.1, (viewH * 0.65 - rect.top) / total)) : 1;
+      timelineFill.style.transform = `scaleY(${progress})`;
+    };
+    updateTimeline();
+    window.addEventListener('scroll', updateTimeline, { passive: true });
+  }
+
+  // Our Expertise: Tabbed skill panels
+  document.querySelectorAll('.skill-tabs').forEach((tabsRoot) => {
+    const buttons = tabsRoot.querySelectorAll('.tab-btn');
+    const panels = tabsRoot.querySelectorAll('.tab-panel');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.tab;
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        panels.forEach((p) => p.classList.toggle('active', p.id === targetId));
+      });
+    });
+  });
+
   // Scroll reveal for sections and staggered cards
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     const revealTargets = [];
-    document.querySelectorAll('section.section, .cta').forEach((sec) => {
+    document.querySelectorAll('section.section, .cta, .browser-mockup').forEach((sec) => {
       sec.classList.add('reveal');
       revealTargets.push(sec);
     });
-    document.querySelectorAll('.grid').forEach((grid) => {
+    document.querySelectorAll('.grid, .service-rows').forEach((grid) => {
       Array.from(grid.children).forEach((card, idx) => {
         card.classList.add('reveal');
         card.style.setProperty('--stagger', String(idx));
